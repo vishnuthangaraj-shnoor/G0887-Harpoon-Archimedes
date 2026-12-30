@@ -1,0 +1,489 @@
+/* ==========================================================================
+   G0887: Harpoon Archimedes — 04-overlays-modals.css
+   Modals (Pause, Settings, How To Play, Science Codex), Tutorial & Diagnostics.
+   ========================================================================== */
+
+/* ---- Modal Backdrop ---- */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--ui-backdrop);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  animation: ha-fade-in var(--t-fast) var(--ease-out);
+}
+
+.modal-card {
+  width: min(620px, 94%);
+  max-height: 90%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-panel-strong);
+  border: 1px solid var(--brass-border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: ha-pop-in var(--t-med) var(--ease-out);
+}
+
+.modal-card--narrow {
+  width: min(400px, 92%);
+}
+
+.modal-card--wide {
+  width: min(760px, 95%);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--ui-hairline);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brass-light);
+}
+
+.modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--ui-hairline);
+  background: rgba(6, 12, 24, 0.35);
+}
+
+/* Pause menu stack */
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pause-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- Settings controls ---- */
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-group__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: rgba(15, 29, 52, 0.5);
+  border: 1px solid var(--ui-hairline);
+}
+
+.setting-row__label {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.setting-row__desc {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.setting-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.setting-slider-wrap input[type="range"] {
+  flex: 1;
+  accent-color: var(--brass-primary);
+  cursor: pointer;
+}
+
+.setting-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--brass-light);
+  width: 36px;
+  text-align: right;
+}
+
+/* Toggle switch */
+.toggle-btn {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--r-pill);
+  background: rgba(148, 163, 184, 0.28);
+  border: 1px solid var(--ui-hairline);
+  transition: background var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.toggle-btn::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.toggle-btn[aria-checked="true"] {
+  background: rgba(212, 162, 76, 0.85);
+  border-color: var(--brass-light);
+}
+
+.toggle-btn[aria-checked="true"]::after {
+  transform: translateX(20px);
+  background: #0F172A;
+}
+
+/* ---- How To Play ---- */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .guide-grid { grid-template-columns: 1fr; }
+}
+
+.guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: rgba(15, 29, 52, 0.56);
+  border: 1px solid var(--ui-hairline);
+}
+
+.guide-item__title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brass-light);
+}
+
+.guide-item__desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.keycaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(30, 48, 76, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 2px 0 rgba(6, 12, 24, 0.65);
+}
+
+/* ---- Science Codex Tabs ---- */
+.codex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.codex-tab {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(15, 29, 52, 0.56);
+  border: 1px solid var(--ui-hairline);
+}
+
+.codex-tab.is-active {
+  color: #111827;
+  background: var(--brass-light);
+  border-color: var(--brass-light);
+}
+
+.codex-tab.is-locked {
+  opacity: 0.5;
+}
+
+.codex-panel {
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: rgba(15, 29, 52, 0.62);
+  border: 1px solid var(--brass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.codex-panel h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--brass-light);
+}
+
+.codex-panel p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--text-soft);
+}
+
+.codex-formula {
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: rgba(6, 12, 24, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--water-light);
+}
+
+/* ---- Non-blocking Tutorial Bubble ---- */
+.tutorial-card {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  max-width: min(460px, 84%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-lg);
+  background: var(--ui-panel-strong);
+  border: 1px solid var(--brass-border-strong);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: var(--blur-glass);
+  pointer-events: auto;
+  animation: ha-pop-in var(--t-fast) var(--ease-out);
+}
+
+.tutorial-card__step {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #111827;
+  background: var(--brass-light);
+}
+
+.tutorial-card__body {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.tutorial-card__skip {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--ui-hairline);
+}
+
+.tutorial-card__skip:hover {
+  color: var(--text-main);
+  border-color: var(--brass-border);
+}
+
+/* ---- Diagnostics Drawer (F3 / `) ---- */
+#diag-root {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  width: min(560px, calc(100vw - 24px));
+  height: min(370px, 52vh);
+  z-index: var(--z-diag);
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 13, 25, 0.94);
+  border: 1px solid var(--brass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow: hidden;
+}
+
+.diag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(15, 29, 52, 0.9);
+  border-bottom: 1px solid var(--ui-hairline);
+  color: var(--brass-light);
+  font-weight: 700;
+}
+
+.diag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ui-hairline);
+  color: var(--text-soft);
+}
+
+.diag-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(30, 48, 76, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.diag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ui-hairline);
+}
+
+.diag-controls button,
+.diag-controls select {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  background: rgba(30, 48, 76, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--text-soft);
+}
+
+.diag-controls button.is-active {
+  background: rgba(212, 162, 76, 0.25);
+  border-color: var(--brass-border-strong);
+  color: var(--brass-light);
+}
+
+.diag-log-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  user-select: text;
+}
+
+.diag-entry {
+  display: grid;
+  grid-template-columns: 74px 48px 72px 1fr;
+  gap: 6px;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
+.diag-entry--DEBUG { color: #94A3B8; }
+.diag-entry--INFO  { color: #E2E8F0; }
+.diag-entry--EVENT { color: #7DD3FC; }
+.diag-entry--WARN  { color: #FCD34D; }
+.diag-entry--ERROR { color: #FCA5A5; }
+
+/* ---- Test Suite Summary Overlay (?test=1) ---- */
+.test-overlay {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  width: min(460px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  z-index: var(--z-diag);
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: rgba(7, 13, 25, 0.95);
+  border: 1px solid var(--state-ok);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  user-select: text;
+}
+
+.test-overlay.has-fail {
+  border-color: var(--cable-crit);
+}
+
+/* ---- Crash Recovery Banner ---- */
+#crash-root {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px));
+  z-index: var(--z-crash);
+  padding: 14px 18px;
+  border-radius: var(--r-lg);
+  background: rgba(69, 15, 22, 0.96);
+  border: 1px solid rgba(248, 113, 113, 0.8);
+  box-shadow: var(--shadow-lg);
+  color: #FEE2E2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crash-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

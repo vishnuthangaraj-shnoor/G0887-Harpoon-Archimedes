@@ -1,0 +1,106 @@
+/* ==========================================================================
+   G0887: Harpoon Archimedes — 05-accessibility-print.css
+   Focus rings, high-contrast mode, reduced-motion mode & responsive tuning.
+   ========================================================================== */
+
+/* High-visibility keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--water-light);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* High-Contrast Mode (toggled in Settings) */
+body.high-contrast {
+  --ui-panel: rgba(5, 10, 20, 0.96);
+  --ui-panel-strong: rgba(3, 7, 16, 0.98);
+  --ui-hairline: rgba(241, 245, 249, 0.55);
+  --brass-border: rgba(253, 224, 71, 0.85);
+  --brass-border-strong: #FDE047;
+  --text-muted: #CBD5E1;
+  --text-dim: #94A3B8;
+}
+
+body.high-contrast .hud-pill,
+body.high-contrast .cistern-chip,
+body.high-contrast .tension-pill,
+body.high-contrast .surface-card,
+body.high-contrast .modal-card,
+body.high-contrast .level-card {
+  border-width: 1.5px;
+}
+
+body.high-contrast .btn-primary {
+  background: #FDE047;
+  color: #020617;
+  border-color: #FFFFFF;
+}
+
+/* Reduced Motion (Settings toggle + OS preference) */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Compact viewport refinements (e.g., 800x600 / narrow laptops) */
+@media (max-width: 960px) {
+  .hud-layer {
+    padding: 8px 10px;
+  }
+  .hud-pill {
+    min-height: 30px;
+    padding: 4px 9px;
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+  .telemetry-pill {
+    display: none;
+  }
+  .tension-pill {
+    min-width: 136px;
+  }
+  .cistern-chip {
+    min-width: 68px;
+    padding: 4px 8px;
+  }
+  .tutorial-card {
+    bottom: 52px;
+    padding: 8px 11px;
+  }
+}
+
+@media (max-height: 540px) {
+  .menu-shell {
+    gap: 10px;
+  }
+  .level-card {
+    min-height: 158px;
+    padding: 10px;
+  }
+}
+
+/* Print safety */
+@media print {
+  #canvas-bg, #canvas-world, #canvas-light, #diag-root, .hud-layer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+}
