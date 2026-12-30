@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="G0887 Harpoon Archimedes icon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1B33" />
+      <stop offset="100%" stop-color="#244166" />
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4D285" />
+      <stop offset="55%" stop-color="#D4A24C" />
+      <stop offset="100%" stop-color="#7A551F" />
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Badge backdrop -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#sky)" stroke="url(#brass)" stroke-width="2.5" />
+
+  <!-- Soft cloud-whale swirl -->
+  <path d="M10 47 C16 41, 24 44, 32 42 C41 40, 48 42, 54 47 C54 53, 48 56, 32 56 C16 56, 10 53, 10 47 Z"
+        fill="#9EC0DF" fill-opacity="0.24" />
+  <path d="M12 49 C19 45, 27 48, 34 45 C42 42, 48 45, 52 49"
+        fill="none" stroke="#9EC0DF" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+
+  <!-- Angled Archimedes screw barrel -->
+  <g transform="translate(32 30) rotate(-32)">
+    <!-- Inner dark trough -->
+    <rect x="-22" y="-8" width="44" height="16" rx="4" fill="#132238" stroke="url(#brass)" stroke-width="2" />
+    <!-- Helical brass vanes -->
+    <path d="M-16 -7 L-10 7 M-6 -7 L0 7 M4 -7 L10 7 M14 -7 L19 5"
+          stroke="url(#brass)" stroke-width="3" stroke-linecap="round" />
+    <!-- Lifted water droplets inside helix -->
+    <circle cx="-11" cy="2" r="2.7" fill="url(#water)" />
+    <circle cx="-1" cy="1" r="2.9" fill="url(#water)" />
+    <circle cx="9" cy="0" r="2.7" fill="url(#water)" />
+    <!-- Specular water glints -->
+    <circle cx="-12" cy="1" r="0.8" fill="#E0F2FE" />
+    <circle cx="-2" cy="0" r="0.8" fill="#E0F2FE" />
+    <circle cx="8" cy="-1" r="0.8" fill="#E0F2FE" />
+    <!-- End caps -->
+    <rect x="-24" y="-9.5" width="4.5" height="19" rx="1.5" fill="url(#brass)" />
+    <rect x="19.5" y="-9.5" width="4.5" height="19" rx="1.5" fill="url(#brass)" />
+  </g>
+
+  <!-- Spotlight glint arc -->
+  <circle cx="49" cy="15" r="4" fill="#FFF3C4" fill-opacity="0.9" />
+  <circle cx="49" cy="15" r="8" fill="#FFF3C4" fill-opacity="0.2" />
+</svg>
